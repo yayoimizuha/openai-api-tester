@@ -1,0 +1,16 @@
+[project]
+name = "openai-api-tester"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "yayoimizuha", email = "poko.peko.tomo@icloud.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "colorama",
+    "pydantic-ai-slim[openai]",
+    "python-dotenv>=1.2.2",
+]
+
+# Run via: `uv run python main.py`
