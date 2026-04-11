@@ -1,8 +1,19 @@
 # openai-api-tester
 
-## Run
+OpenAI Responses API（および互換ゲートウェイ）の動作確認用スクリプトです。
+テキスト生成・推論・ビジョン・ツール呼び出しをストリーミングで検証します。
 
-`.env` を使う場合（推奨）:
+## セットアップ
+
+### 依存パッケージのインストール
+
+```powershell
+uv sync
+```
+
+### 環境変数の設定
+
+`.env.example` をコピーして `.env` を作成し、各値を設定してください（推奨）:
 
 ```env
 OPENAI_BASE_URL=https://api.openai.com/v1
@@ -10,23 +21,25 @@ OPENAI_API_KEY=...
 OPENAI_MODEL=gpt-4.1-mini
 ```
 
-```powershell
-uv run python main.py
-```
-
-環境変数で渡す場合:
+環境変数を直接設定する場合:
 
 ```powershell
-$env:OPENAI_BASE_URL = "https://api.openai.com/v1"  # or your gateway
+$env:OPENAI_BASE_URL = "https://api.openai.com/v1"
 $env:OPENAI_API_KEY  = "..."
-$env:OPENAI_MODEL    = "gpt-4.1-mini"             # example
+$env:OPENAI_MODEL    = "gpt-4.1-mini"
+```
 
+## 実行
+
+```powershell
 uv run python main.py
 ```
 
-`main.py` streams model output for each entry in `text_queries`.
-Reasoning/thinking deltas (`ThinkingPartDelta`) are printed in a dim color.
+## テスト内容
 
-起動時に、`eval()` を使った簡単なツール呼び出しテストも実行します。
-
-It also fetches a random 600x600 image from https://picsum.photos (by following the redirect URL), prints the image URL, and asks the model what is in the image to test vision.
+| テスト | 概要 |
+|--------|------|
+| テキスト生成 | `text_queries` の各プロンプトに対してストリーミングで応答を取得 |
+| 推論（Thinking） | `ThinkingPartDelta` を薄い色で表示 |
+| ビジョン | [picsum.photos](https://picsum.photos) からランダム画像を取得し、内容を説明させる |
+| ツール呼び出し | `run_python` ツールで Python コードを実行するエージェントをテスト |
