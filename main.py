@@ -22,7 +22,7 @@ from pydantic_ai.messages import (
     ThinkingPartDelta,
     ToolCallPart,
 )
-from pydantic_ai.models.openai import OpenAIResponsesModel
+from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 
 text_queries = [
@@ -174,11 +174,16 @@ def main() -> None:
     model_name = os.environ["OPENAI_MODEL"]
 
     # Optional model settings
-    model_settings: dict[str, object] = {"openai_reasoning_effort": "medium"}
+    model_settings: dict[str, object] = {
+        "extra_body": {
+            "separate_reasoning": True,
+            "chat_template_kwargs": {"enable_thinking": True},
+        },
+    }
 
     just_fix_windows_console()
     provider = OpenAIProvider(base_url=endpoint_url, api_key=api_key)
-    model = OpenAIResponsesModel(model_name=model_name, provider=provider)
+    model = OpenAIChatModel(model_name=model_name, provider=provider)
     agent = Agent(model)
 
     print("openai-api-tester: ready")
