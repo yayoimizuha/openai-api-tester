@@ -52,11 +52,11 @@ def _format_input_for_display(user_prompt: str | Sequence[UserContent]) -> str:
 
 
 def _stream_to_console(
-    *,
-    agent: Agent,
-    user_prompt: str | Sequence[UserContent],
-    title: str,
-    model_settings: dict[str, object],
+        *,
+        agent: Agent,
+        user_prompt: str | Sequence[UserContent],
+        title: str,
+        model_settings: dict[str, object],
 ) -> None:
     print(f"\n{Fore.CYAN}{title}{Style.RESET_ALL}")
     print(_format_input_for_display(user_prompt))
@@ -78,11 +78,11 @@ def _stream_to_console(
                 return
             raw_text = "".join(raw_content)  # expected: list[str]
             prev = raw_reasoning_text_by_thinking_index.get(index, "")
-            _write_dim(raw_text[len(prev) :])
+            _write_dim(raw_text[len(prev):])
             raw_reasoning_text_by_thinking_index[index] = raw_text
 
         async for event in agent.run_stream_events(
-            user_prompt, model_settings=model_settings
+                user_prompt, model_settings=model_settings
         ):
             match event:
                 case PartStartEvent(part=TextPart(content=content)) if content:
@@ -179,6 +179,7 @@ def main() -> None:
             "separate_reasoning": True,
             "chat_template_kwargs": {"enable_thinking": True},
         },
+        "openai_reasoning_effort": "medium"
     }
 
     just_fix_windows_console()
